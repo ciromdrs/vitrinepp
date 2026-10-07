@@ -16,7 +16,7 @@ export default {
 <template>
     <div class="roupa" :class="{ destaque: roupa.destaque }">
         <figure :title="roupa.nome">
-                <img :src="roupa.img" alt="Imagem da roupa">
+                <img :src="roupa.src_img" alt="Imagem da roupa">
         </figure>
         <div class="description">
             <p class="loja">{{ roupa.marca }}</p>
