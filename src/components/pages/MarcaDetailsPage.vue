@@ -75,7 +75,7 @@ watch(
         <!-- Página /marcas/{nome_marca} -->
         <main v-if="marca && !isLoading && !error">
             <MarcaDetails :marca></MarcaDetails>
-            <Descricao :descricao="marca.descricao"></Descricao>
+            <Descricao :descricao="marca.descricao" :nomeMarca="marca.nome"></Descricao>
             <MarcaDestaques :nome="marca.nome" v-if="roupasDestaque" :roupas="roupasDestaque"></MarcaDestaques>
             <div class="roupas" v-if="roupas">
                 <h2>Tudo de {{ marca.nome }}</h2>

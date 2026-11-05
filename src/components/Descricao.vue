@@ -1,32 +1,18 @@
-<script>
-import { BIconCaretDownFill } from 'bootstrap-icons-vue';
-
-export default {
-    data() {
-        return {
-            showDescription: false
-        }
-    },
-    props: {
-        descricao: String
-    },
-    components: {
-        BIconCaretDownFill
-    },
-    methods: {
-        showDesc() {
-            this.showDescription = !this.showDescription
-        }
-    }
-}
+<script setup>
+    import { BIconCaretDownFill } from 'bootstrap-icons-vue';
+    const props = defineProps({
+        descricao: String,
+        nomeMarca: String
+    });
 </script>
 <template>
-    <div class="description" :class="{ showDescription: showDescription }">
-        <div class="descbtn" @click="showDesc">
-            <p>Descrição</p>
-            <BIconCaretDownFill></BIconCaretDownFill>
+    <div class="description">
+        <div class="desc-header">
+            <p>Sobre {{ nomeMarca }}</p>
         </div>
-        <p class="descText"> {{ descricao }} </p>
+        <div class="desc-content">
+            <p class="descText"> {{ descricao }} </p>
+        </div>
     </div>
 </template>
 <style scoped>
@@ -38,46 +24,34 @@ export default {
         flex-direction: column;
         max-width: 100%;
         box-sizing: border-box;
-
-        .descbtn {
-            display: flex;
-            justify-content: space-between;
-            font-size: 1.1em;
-            padding: 1em;
-            cursor: pointer;
-        }   
-
-        svg {
-            transition: 200ms ease;
-        }
-
-        &.showDescription svg {
-            transform: rotate(180deg);
-        }
-
-        .descText {
-            white-space: normal;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-            word-break: break-all;
-        }
-
-        > p {
-            font-weight: 300;
-            overflow: hidden;
-            max-height: 0;
-            transition: 200ms;
-            padding: 0 1em;
-            letter-spacing: .5px;
-            white-space: normal;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-        }
-        &.showDescription > p {
-            height: auto;
-            border-top: 1px solid black;
-            padding: 1em;
-            max-height: 500px;
-        }
+        height: auto;
+        padding: 0 0 ;
+    }
+    .desc-header{
+        display: flex;
+        border-bottom: 1px solid var(--off-white);
+        padding: 0 0 1rem 0;
+    }
+    .descText {
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        word-break: break-all;
+    }
+    .desc-header p {
+        font-weight: 600;
+        max-height: 0;
+        padding: 1rem;
+        letter-spacing: .5px;
+        font-size: 1.2rem;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    .desc-content {
+        height: auto;
+        padding: 1em;
+        max-height: 500px;
+        padding: 1rem 2rem;
     }
 </style>
