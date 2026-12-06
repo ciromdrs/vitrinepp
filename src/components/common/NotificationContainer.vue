@@ -30,20 +30,14 @@
   </transition-group>
 </template>
 
-<script>
+<script setup>
 import { useNotification } from '@/composables/useNotification'
 
-export default {
+defineOptions({
   name: 'NotificationContainer',
-  setup() {
-    const { notifications, removeNotification } = useNotification()
-    
-    return {
-      notifications,
-      removeNotification,
-    }
-  },
-}
+})
+
+const { notifications, removeNotification } = useNotification()
 </script>
 
 <style scoped>

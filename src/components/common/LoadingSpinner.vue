@@ -7,29 +7,30 @@
   </div>
 </template>
 
-<script>
-export default {
+<script setup>
+defineOptions({
   name: 'LoadingSpinner',
-  props: {
-    isLoading: {
-      type: Boolean,
-      default: false,
-    },
-    message: {
-      type: String,
-      default: '',
-    },
-    overlay: {
-      type: Boolean,
-      default: true,
-    },
-    variant: {
-      type: String,
-      default: 'default', // 'default', 'dots', 'pulse'
-      validator: (value) => ['default', 'dots', 'pulse'].includes(value),
-    },
+})
+
+defineProps({
+  isLoading: {
+    type: Boolean,
+    default: false,
   },
-}
+  message: {
+    type: String,
+    default: '',
+  },
+  overlay: {
+    type: Boolean,
+    default: true,
+  },
+  variant: {
+    type: String,
+    default: 'default', // 'default', 'dots', 'pulse'
+    validator: (value) => ['default', 'dots', 'pulse'].includes(value),
+  },
+})
 </script>
 
 <style scoped>

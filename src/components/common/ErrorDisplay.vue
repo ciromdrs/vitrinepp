@@ -27,49 +27,52 @@
   </div>
 </template>
 
-<script>
-export default {
+<script setup>
+import { computed } from 'vue'
+
+defineOptions({
   name: 'ErrorDisplay',
-  props: {
-    error: {
-      type: [String, Object, Error],
-      default: null,
-    },
-    title: {
-      type: String,
-      default: '',
-    },
-    type: {
-      type: String,
-      default: 'error', // 'error', 'warning', 'info'
-      validator: (value) => ['error', 'warning', 'info'].includes(value),
-    },
-    showRetry: {
-      type: Boolean,
-      default: false,
-    },
-    dismissible: {
-      type: Boolean,
-      default: true,
-    },
+})
+
+const props = defineProps({
+  error: {
+    type: [String, Object, Error],
+    default: null,
   },
-  emits: ['retry', 'dismiss'],
-  computed: {
-    errorMessage() {
-      if (!this.error) return ''
-      
-      if (typeof this.error === 'string') {
-        return this.error
-      }
-      
-      if (this.error.message) {
-        return this.error.message
-      }
-      
-      return 'Ocorreu um erro inesperado'
-    },
+  title: {
+    type: String,
+    default: '',
   },
-}
+  type: {
+    type: String,
+    default: 'error', // 'error', 'warning', 'info'
+    validator: (value) => ['error', 'warning', 'info'].includes(value),
+  },
+  showRetry: {
+    type: Boolean,
+    default: false,
+  },
+  dismissible: {
+    type: Boolean,
+    default: true,
+  },
+})
+
+defineEmits(['retry', 'dismiss'])
+
+const errorMessage = computed(() => {
+  if (!props.error) return ''
+
+  if (typeof props.error === 'string') {
+    return props.error
+  }
+
+  if (props.error.message) {
+    return props.error.message
+  }
+
+  return 'Ocorreu um erro inesperado'
+})
 </script>
 
 <style scoped>
