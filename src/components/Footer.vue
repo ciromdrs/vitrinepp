@@ -1,12 +1,5 @@
-<script>
+<script setup>
 import { BIconInstagram, BIconEnvelope, BIconGeoAlt } from 'bootstrap-icons-vue'
-export default {
-    components: {
-        BIconInstagram,
-        BIconEnvelope,
-        BIconGeoAlt
-    }
-}
 </script>
 <template>
     <footer>

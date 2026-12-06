@@ -1,9 +1,3 @@
-<script>
-export default {
-    components: {}
-}
-</script>
-
 <template>
     <main>
         <div>

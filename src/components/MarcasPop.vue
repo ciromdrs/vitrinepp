@@ -1,14 +1,9 @@
-<script>
+<script setup>
 import MarcasContainer from './MarcasContainer.vue';
 
-export default {
-    props: {
-        marcas: Array
-    },
-    components: {
-        MarcasContainer
-    }
-}
+defineProps({
+    marcas: Array
+})
 </script>
 <template>
     <section class="popular">

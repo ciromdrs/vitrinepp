@@ -1,15 +1,14 @@
-<script>
-export default {
-    props: {
-        roupa: Object,
-        editar: Boolean, // para páginas ADM
-        deletar: Boolean // para páginas ADM
-    },
-    methods: {
-        mudarRoupa() { // selecionar roupa para deletar
-            this.$emit('selecionar-roupa', this.roupa)
-        }
-    }
+<script setup>
+const props = defineProps({
+    roupa: Object,
+    editar: Boolean, // para páginas ADM
+    deletar: Boolean // para páginas ADM
+})
+
+const emit = defineEmits(['selecionar-roupa'])
+
+function mudarRoupa() { // selecionar roupa para deletar
+    emit('selecionar-roupa', props.roupa)
 }
 </script>
 

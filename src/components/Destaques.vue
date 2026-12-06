@@ -1,14 +1,9 @@
-<script>
+<script setup>
 import Roupa from './Roupa.vue'
-export default {
-    components: {
-        Roupa
-    },
 
-    props: {
-        destaques: Array
-    }
-}
+defineProps({
+    destaques: Array
+})
 </script>
 
 <template>

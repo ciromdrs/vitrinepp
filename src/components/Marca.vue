@@ -1,15 +1,14 @@
-<script>
-export default {
-    props: {
-        marca: Object,
-        editar: Boolean, // para páginas ADM
-        deletar: Boolean // para páginas ADM
-    },
-    methods: {
-        mudarMarca() { // selecionar marca para deletar
-            this.$emit('selecionar-marca', this.marca)
-        }
-    }
+<script setup>
+const props = defineProps({
+    marca: Object,
+    editar: Boolean, // para páginas ADM
+    deletar: Boolean // para páginas ADM
+})
+
+const emit = defineEmits(['selecionar-marca'])
+
+function mudarMarca() { // selecionar marca para deletar
+    emit('selecionar-marca', props.marca)
 }
 </script>
 

@@ -1,9 +1,7 @@
-<script>
-export default {
-    props: {
-        marca: Object
-    }
-}
+<script setup>
+defineProps({
+    marca: Object
+})
 </script>
 <template>
     <section class="marcaInfo">

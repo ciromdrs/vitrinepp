@@ -1,15 +1,11 @@
-<script>
+<script setup>
 import Marca from './Marca.vue';
-export default {
-    components: {
-        Marca
-    },
-    props: {
-        marcas: Array,
-        editar: Boolean, // para páginas ADM
-        deletar: Boolean // para páginas ADM
-    }
-}
+
+defineProps({
+    marcas: Array,
+    editar: Boolean, // para páginas ADM
+    deletar: Boolean // para páginas ADM
+})
 </script>
 
 <template>

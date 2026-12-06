@@ -1,15 +1,11 @@
-<script>
+<script setup>
 import Roupa from './Roupa.vue'
-export default {
-    components: {
-        Roupa
-    },
-    props: {
-        roupas: Array,
-        editar: Boolean, // para páginas ADM
-        deletar: Boolean // para páginas ADM
-    }
-}
+
+defineProps({
+    roupas: Array,
+    editar: Boolean, // para páginas ADM
+    deletar: Boolean // para páginas ADM
+})
 </script>
 <template>
     <div class="container">

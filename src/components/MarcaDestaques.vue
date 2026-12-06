@@ -1,15 +1,10 @@
-<script>
+<script setup>
 import Roupa from './Roupa.vue';
 
-export default {
-    components: {
-        Roupa
-    },
-    props: {
-        nome: String,
-        roupas: Array
-    }
-}
+defineProps({
+    nome: String,
+    roupas: Array
+})
 </script>
 <template>
     <section class="marcaDestaques">

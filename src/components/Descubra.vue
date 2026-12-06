@@ -1,13 +1,9 @@
-<script>
+<script setup>
 import RoupaContainer from './RoupaContainer.vue'
-export default {
-    components: {
-        RoupaContainer
-    },
-    props: {
-        roupas: Array
-    }
-}
+
+defineProps({
+    roupas: Array
+})
 </script>
 
 <template>

@@ -1,9 +1,7 @@
-<script>
-export default {
-    props: {
-        tamanho: String
-    }
-}
+<script setup>
+defineProps({
+    tamanho: String
+})
 </script>
 
 <template>
